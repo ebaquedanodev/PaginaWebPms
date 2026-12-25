@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ezequiel Baquedano — Product, Partner & Project Advisory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            surface: '#090d16',
+            panel: '#101726',
+            panelAlt: '#151f33',
+            accent: '#3b82f6',
+            cyanGlow: '#22d3ee'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(21, 31, 51, 0.78) 0%, rgba(16, 23, 38, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(10px);
+    }
+    .glow-orb {
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.20) 0%, rgba(59, 130, 246, 0.10) 45%, transparent 72%);
+      filter: blur(28px);
+    }
+    .fade-in {
+      animation: fadeIn 0.35s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="grid-bg antialiased selection:bg-blue-500/30 selection:text-cyan-200">
+  <!-- Navbar sticky -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-surface/85 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 text-sm font-extrabold text-slate-950 shadow-lg shadow-blue-500/25">
+          EB
+        </span>
+        <div class="leading-tight">
+          <div class="text-sm font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+            Ezequiel Baquedano
+          </div>
+          <div id="nav-subtitle" class="text-[11px] font-medium text-slate-400">
+            Product · Partner · Project Advisory
+          </div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+        <a href="#roles" data-i18n="nav_roles" class="hover:text-cyan-300 transition-colors">Roles</a>
+        <a href="#casos" data-i18n="nav_cases" class="hover:text-cyan-300 transition-colors">Casos</a>
+        <a href="#modelos" data-i18n="nav_models" class="hover:text-cyan-300 transition-colors">Modelos</a>
+        <a href="#stack" data-i18n="nav_stack" class="hover:text-cyan-300 transition-colors">Stack</a>
+        <a href="#trayectoria" data-i18n="nav_career" class="hover:text-cyan-300 transition-colors">Trayectoria</a>
+        <a href="#faq" data-i18n="nav_faq" class="hover:text-cyan-300 transition-colors">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center rounded-xl border border-slate-700/80 bg-panel p-1 text-xs font-semibold">
+          <button id="btn-es" type="button" onclick="setLang('es')" class="rounded-lg px-2.5 py-1 bg-blue-500 text-white transition">
+            ES
+          </button>
+          <button id="btn-en" type="button" onclick="setLang('en')" class="rounded-lg px-2.5 py-1 text-slate-400 hover:text-white transition">
+            EN
+          </button>
+        </div>
+        <a href="#contacto" data-i18n="nav_cta" class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition">
+          Diagnóstico
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-24">
+    <div class="glow-orb pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full"></div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3.5 py-1.5 text-xs font-medium text-cyan-300">
+            <span class="h-2 w-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">Consultoría Ejecutiva · IA, Data, MCP & Alianzas B2B</span>
+          </div>
+
+          <h1 id="hero-title" class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl leading-[1.08]">
+            Producto, IA y alianzas que llegan a <span class="bg-gradient-to-r from-blue-400 via-cyan-300 to-teal-200 bg-clip-text text-transparent">producción real</span>.
+          </h1>
+
+          <p id="hero-desc" class="max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+            Acompaño a empresas y equipos técnicos como <strong>Product Manager</strong>, <strong>Partner Manager</strong> y <strong>Project Manager</strong>. Especializado en features de ML, LLM Engineering, Model Context Protocol (MCP), certificación con partners y ejecución ágil con base en ingeniería.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-1">
+            <a href="#contacto" data-i18n="hero_cta_primary" class="rounded-xl bg-blue-500 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 hover:bg-blue-400 transition">
+              Agendar diagnóstico ejecutivo
+            </a>
+            <a href="#roles" data-i18n="hero_cta_secondary" class="rounded-xl border border-slate-700 bg-panel/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-cyan-400/50 hover:text-cyan-200 transition">
+              Explorar 3 roles
+            </a>
+          </div>
+
+          <!-- Barra de métricas / hitos -->
+          <div class="grid grid-cols-3 gap-3 pt-4 sm:gap-4">
+            <div class="glass-card rounded-2xl p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-white">Hasta 10</div>
+              <div data-i18n="kpi_cells" class="mt-0.5 text-xs text-slate-400">Personas por célula ágil</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-cyan-300">GTM + Cert.</div>
+              <div data-i18n="kpi_partners" class="mt-0.5 text-xs text-slate-400">Oferta conjunta con partners</div>
+            </div>
+            <div class="glass-card rounded-2xl p-4">
+              <div class="text-xl sm:text-2xl font-extrabold text-blue-400">B2</div>
+              <div data-i18n="kpi_english" class="mt-0.5 text-xs text-slate-400">Inglés ejecutivo (ES / EN)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tarjeta visual interactiva -->
+        <div class="lg:col-span-5">
+          <div class="glass-card relative rounded-3xl p-6 sm:p-7 shadow-2xl shadow-blue-950/40">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+              <div>
+                <div class="text-xs font-semibold uppercase tracking-wider text-cyan-300" data-i18n="card_label">
+                  Simulador de Enfoque
+                </div>
+                <div class="mt-1 text-lg font-bold text-white" id="sim-role-title">Product & AI Strategy</div>
+              </div>
+              <span class="rounded-lg border border-blue-400/30 bg-blue-500/15 px-2.5 py-1 text-xs font-semibold text-blue-300">
+                LATAM · Global
+              </span>
+            </div>
+
+            <div class="mt-5 space-y-3" id="sim-metrics">
+              <div class="rounded-2xl bg-surface/80 p-3.5 border border-slate-800/90">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span data-i18n="sim_discovery">Discovery & Business Case</span>
+                  <span class="text-cyan-300 font-semibold">95%</span>
+                </div>
+                <div class="mt-2 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div id="bar-1" class="h-full w-[95%] rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-surface/80 p-3.5 border border-slate-800/90">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span data-i18n="sim_partners">Alianzas & Certificación</span>
+                  <span class="text-blue-300 font-semibold">88%</span>
+                </div>
+                <div class="mt-2 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div id="bar-2" class="h-full w-[88%] rounded-full bg-gradient-to-r from-cyan-400 to-blue-400 transition-all duration-500"></div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-surface/80 p-3.5 border border-slate-800/90">
+                <div class="flex items-center justify-between text-xs text-slate-400">
+                  <span data-i18n="sim_delivery">Entrega & QA Técnico</span>
+                  <span class="text-emerald-300 font-semibold">92%</span>
+                </div>
+                <div class="mt-2 h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div id="bar-3" class="h-full w-[92%] rounded-full bg-gradient-to-r from-blue-500 to-emerald-400 transition-all duration-500"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5 flex flex-wrap gap-2">
+              <button type="button" onclick="setSimPreset('product')" class="sim-btn rounded-xl bg-blue-500/20 border border-blue-400/40 px-3 py-1.5 text-xs font-semibold text-cyan-200">
+                Product/IA
+              </button>
+              <button type="button" onclick="setSimPreset('partner')" class="sim-btn rounded-xl bg-panelAlt border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-cyan-400/40">
+                Partners
+              </button>
+              <button type="button" onclick="setSimPreset('project')" class="sim-btn rounded-xl bg-panelAlt border border-slate-700 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:border-cyan-400/40">
+                Project/QA
+              </button>
+            </div>
+
+            <p id="sim-note" class="mt-4 text-xs leading-relaxed text-slate-400">
+              Alineación entre Data Science, Ingeniería y Negocio para lanzar modelos de recomendación, LLM Engineering y MCP con KPIs claros.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Selector interactivo de 3 roles / pilares -->
+  <section id="roles" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="roles_eyebrow">
+          Capacidades Ejecutivas
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="roles_title">
+          Tres roles clave, un mismo criterio técnico y comercial
+        </h2>
+        <p class="mt-3 text-slate-400" data-i18n="roles_desc">
+          Selecciona un pilar para revisar entregables concretos, dinámicas de trabajo y KPIs de éxito.
+        </p>
+      </div>
+
+      <div class="mt-8 flex flex-wrap gap-3" role="tablist">
+        <button id="tab-product" type="button" onclick="switchRoleTab('product')" class="role-tab rounded-2xl border border-blue-400/50 bg-blue-500/20 px-5 py-3 text-sm font-semibold text-white transition">
+          1. Product Management (IA & Data)
+        </button>
+        <button id="tab-partner" type="button" onclick="switchRoleTab('partner')" class="role-tab rounded-2xl border border-slate-700 bg-panel px-5 py-3 text-sm font-semibold text-slate-300 hover:border-cyan-400/40 transition">
+          2. Partner Management & GTM
+        </button>
+        <button id="tab-project" type="button" onclick="switchRoleTab('project')" class="role-tab rounded-2xl border border-slate-700 bg-panel px-5 py-3 text-sm font-semibold text-slate-300 hover:border-cyan-400/40 transition">
+          3. Project Management Ágil
+        </button>
+      </div>
+
+      <div id="role-panel" class="glass-card fade-in mt-6 rounded-3xl p-6 sm:p-8">
+        <div class="grid gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-7 space-y-4">
+            <h3 id="role-heading" class="text-2xl font-bold text-white">Product Management · IA & Data Products</h3>
+            <p id="role-summary" class="text-slate-300 leading-relaxed">
+              Definición de estrategia, roadmaps y business cases para productos digitales data-driven. Experiencia llevando features de Machine Learning, modelos de recomendación, LLM Engineering y MCP desde el descubrimiento hasta producción.
+            </p>
+            <div class="grid gap-3 sm:grid-cols-2 pt-2" id="role-deliverables"></div>
+          </div>
+          <div class="lg:col-span-5 rounded-2xl border border-slate-800 bg-surface/80 p-5 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300" data-i18n="role_kpis_label">
+              KPIs & Impacto Esperado
+            </div>
+            <ul id="role-kpis" class="space-y-3 text-sm text-slate-200"></ul>
+            <button type="button" onclick="selectRoleAndContact('Product Management (IA & Data)')" class="mt-2 w-full rounded-xl bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-400 transition" data-i18n="role_cta">
+              Solicitar este rol
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de Éxito / Impacto -->
+  <section id="casos" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="cases_eyebrow">
+            Impacto Comprobable
+          </span>
+          <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="cases_title">
+            Casos de Éxito & Escenarios Editables
+          </h2>
+          <p class="mt-2 max-w-2xl text-sm text-slate-400" data-i18n="cases_desc">
+            Estructura basada en mi experiencia real (anonimizada para confidencialidad B2B; lista para personalizar con métricas específicas).
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="filterCases('all')" data-filter="all" class="case-filter rounded-xl bg-cyan-400 px-3.5 py-2 text-xs font-bold text-slate-950">Todos</button>
+          <button type="button" onclick="filterCases('product')" data-filter="product" class="case-filter rounded-xl border border-slate-700 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/50">Product / IA</button>
+          <button type="button" onclick="filterCases('partner')" data-filter="partner" class="case-filter rounded-xl border border-slate-700 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/50">Partners</button>
+          <button type="button" onclick="filterCases('project')" data-filter="project" class="case-filter rounded-xl border border-slate-700 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/50">Project / QA</button>
+        </div>
+      </div>
+
+      <div id="cases-grid" class="mt-8 grid gap-6 md:grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Comparativa de modelos de contratación -->
+  <section id="modelos" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="models_eyebrow">
+          Esquemas Flexibles
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="models_title">
+          Modelos de Contratación
+        </h2>
+        <p class="mt-3 text-slate-400" data-i18n="models_desc">
+          Adapto el nivel de dedicación a la etapa de tu empresa sin el costo fijo de una contratación full-time inmediata.
+        </p>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-3">
+        <!-- Modelo 1 -->
+        <div class="glass-card flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">2 – 3 Semanas</div>
+            <h3 class="mt-2 text-2xl font-bold text-white" data-i18n="m1_title">Auditoría Sprint</h3>
+            <p class="mt-2 text-sm text-slate-400" data-i18n="m1_desc">
+              Diagnóstico exprés de producto, arquitectura de datos/IA, readiness de partners o cuellos de botella en delivery.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m1_b1">Mapa de riesgos y oportunidades</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m1_b2">Priorización de roadmap & KPIs</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m1_b3">Sesión ejecutiva con dirección</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectModelAndContact('Auditoría Sprint')" class="mt-8 w-full rounded-xl border border-slate-600 bg-panelAlt py-3 text-sm font-semibold text-white hover:border-cyan-400 transition" data-i18n="select_model">
+            Elegir modelo
+          </button>
+        </div>
+
+        <!-- Modelo 2 (Destacado) -->
+        <div class="relative flex flex-col justify-between rounded-3xl border border-cyan-400/50 bg-gradient-to-b from-blue-950/70 to-panel p-7 shadow-2xl shadow-blue-900/25">
+          <span class="absolute -top-3.5 right-6 rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 px-3 py-1 text-xs font-extrabold text-slate-950" data-i18n="most_requested">
+            Más solicitado
+          </span>
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300">Mensual · Dedicación Continua</div>
+            <h3 class="mt-2 text-2xl font-bold text-white" data-i18n="m2_title">Fractional Executive</h3>
+            <p class="mt-2 text-sm text-slate-300" data-i18n="m2_desc">
+              Liderazgo recurrente como Fractional PM, Partner Manager o Project Lead integrado a tus células y comités.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-100">
+              <li class="flex items-start gap-2"><span class="text-cyan-300">✓</span> <span data-i18n="m2_b1">Gobierno de células (hasta 10 personas)</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-300">✓</span> <span data-i18n="m2_b2">Tableros de KPIs y discovery continuo</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-300">✓</span> <span data-i18n="m2_b3">Negociación y certificación de partners</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectModelAndContact('Fractional Executive')" class="mt-8 w-full rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 py-3 text-sm font-bold text-slate-950 hover:brightness-110 transition" data-i18n="select_model">
+            Elegir modelo
+          </button>
+        </div>
+
+        <!-- Modelo 3 -->
+        <div class="glass-card flex flex-col justify-between rounded-3xl p-7">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Por Lanzamiento / Hito</div>
+            <h3 class="mt-2 text-2xl font-bold text-white" data-i18n="m3_title">Acompañamiento por Hito</h3>
+            <p class="mt-2 text-sm text-slate-400" data-i18n="m3_desc">
+              Ideal para lanzar una feature de ML/LLM, integrar un MCP, certificar servicios conjuntos o destrabar un rollout.
+            </p>
+            <ul class="mt-6 space-y-2.5 text-sm text-slate-200">
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m3_b1">Documentación funcional y criterios QA</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m3_b2">Soporte en pruebas unitarias e integrales</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">✓</span> <span data-i18n="m3_b3">Handover limpio a tu equipo interno</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="selectModelAndContact('Acompañamiento por Hito')" class="mt-8 w-full rounded-xl border border-slate-600 bg-panelAlt py-3 text-sm font-semibold text-white hover:border-cyan-400 transition" data-i18n="select_model">
+            Elegir modelo
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stack & Base Técnica -->
+  <section id="stack" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="stack_eyebrow">
+            Base Técnica Real
+          </span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="stack_title">
+            Hablo el idioma de ingeniería, data y seguridad
+          </h2>
+          <p class="text-slate-400 leading-relaxed" data-i18n="stack_desc">
+            Mi formación en Desarrollo de Aplicaciones Mobile (UnLaM), Front-End y Seguridad Informática me permite auditar alcances, estimaciones y arquitecturas sin depender de traducciones.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid gap-4 sm:grid-cols-2">
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-sm font-bold text-cyan-300">Product, IA & Data</div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">LLM Engineering</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Model Context Protocol (MCP)</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Recomendación & ML</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">KPIs & Business Case</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-sm font-bold text-blue-300">Cloud & Arquitectura</div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">AWS</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">GCP</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Arquitectura de Datos</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">MySQL</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-sm font-bold text-emerald-300">Desarrollo & Seguridad</div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Kotlin (Mobile)</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">JavaScript / Front-End</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">PHP</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Seguridad Informática</span>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl p-5">
+            <div class="text-sm font-bold text-indigo-300">Frameworks & GTM</div>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Scrum & Kanban</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Product Discovery</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">Certificación de Partners</span>
+              <span class="rounded-lg bg-slate-800/90 px-2.5 py-1 text-xs text-slate-200">B2B Sales Alignment</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trayectoria profesional -->
+  <section id="trayectoria" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="career_eyebrow">
+          Background
+        </span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="career_title">
+          Trayectoria & Formación
+        </h2>
+      </div>
+
+      <div class="mt-8 grid gap-6 lg:grid-cols-2">
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-6">
+          <div class="border-l-2 border-cyan-400 pl-4">
+            <div data-i18n="exp1_meta" class="text-xs font-semibold text-cyan-300">2019 – Actualidad · Empresa de telecomunicaciones</div>
+            <h3 class="text-lg font-bold text-white">Product Manager</h3>
+            <p data-i18n="exp1_desc" class="mt-1 text-sm text-slate-300">
+              Estrategia y roadmap de productos digitales, liderazgo de células ágiles de hasta 10 personas (devs, data scientists, UX), tableros de KPIs y oferta conjunta con partners estratégicos.
+            </p>
+          </div>
+          <div class="border-l-2 border-blue-500 pl-4">
+            <div data-i18n="exp2_meta" class="text-xs font-semibold text-blue-300">2017 – 2019 · Empresa de telecomunicaciones</div>
+            <h3 data-i18n="exp2_role" class="text-lg font-bold text-white">Ejecutivo de Cuentas Business</h3>
+            <p data-i18n="exp2_desc" class="mt-1 text-sm text-slate-300">
+              Asesoramiento comercial y técnico a PyMEs en redes y telefonía, cotización de soluciones y retención de cartera.
+            </p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+          <h3 class="text-lg font-bold text-white" data-i18n="edu_heading">Formación Académica & Especializaciones</h3>
+          <ul class="space-y-3 text-sm text-slate-300">
+            <li class="rounded-2xl bg-surface/70 p-3.5 border border-slate-800">
+              <div class="font-semibold text-white">Desarrollo de Aplicaciones Mobile — UNLaM</div>
+              <div class="text-xs text-slate-400">2016 – 2025</div>
+            </li>
+            <li class="rounded-2xl bg-surface/70 p-3.5 border border-slate-800">
+              <div class="font-semibold text-white">Product Manager — CoderHouse</div>
+              <div class="text-xs text-slate-400">2021</div>
+            </li>
+            <li class="rounded-2xl bg-surface/70 p-3.5 border border-slate-800">
+              <div class="font-semibold text-white">Desarrollo Front-End — Udemy</div>
+              <div class="text-xs text-slate-400">2021</div>
+            </li>
+            <li class="rounded-2xl bg-surface/70 p-3.5 border border-slate-800">
+              <div class="font-semibold text-white">Seguridad Informática — Instituto IT</div>
+              <div class="text-xs text-slate-400">2017</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Interactivo -->
+  <section id="faq" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="faq_title">
+        Preguntas Frecuentes
+      </h2>
+      <div id="faq-list" class="mt-8 space-y-3"></div>
+    </div>
+  </section>
+
+  <!-- Contacto con resumen dinámico -->
+  <section id="contacto" class="border-t border-slate-800/80 py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5 space-y-5">
+          <span class="text-xs font-bold uppercase tracking-widest text-cyan-400" data-i18n="contact_eyebrow">
+            Siguiente Paso
+          </span>
+          <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl" data-i18n="contact_title">
+            Conversemos sobre tu producto o alianza
+          </h2>
+          <p class="text-slate-400 text-sm leading-relaxed" data-i18n="contact_desc">
+            Completa el formulario para armar un brief inicial. Revisa el resumen dinámico a la derecha antes de enviar.
+          </p>
+
+          <div class="glass-card rounded-2xl p-5 space-y-3 text-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-cyan-300" data-i18n="summary_title">
+              Resumen Dinámico del Brief
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Rol:</span>
+              <strong id="sum-role" class="text-white">Product Management (IA & Data)</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Modelo:</span>
+              <strong id="sum-model" class="text-cyan-300">Fractional Executive</strong>
+            </div>
+            <div class="flex justify-between text-slate-300">
+              <span>Etapa:</span>
+              <strong id="sum-stage" class="text-white">Scale-up / Enterprise</strong>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-sm text-slate-300">
+            <div>Email: <a href="mailto:e.torres.baquedano@gmail.com" class="text-cyan-300 hover:underline">e.torres.baquedano@gmail.com</a></div>
+            <div>LinkedIn: <a href="https://www.linkedin.com/in/ezequiel-torres-baquedano/" target="_blank" rel="noopener noreferrer" class="text-cyan-300 hover:underline">linkedin.com/in/ezequiel-torres-baquedano</a></div>
+            <div class="text-xs text-slate-500">Morón, Buenos Aires, Argentina · Remoto LATAM / Global</div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" class="glass-card rounded-3xl p-6 sm:p-8 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Nombre y apellido</label>
+                <input id="f-name" type="text" required placeholder="Ej. Sofía Méndez" class="w-full rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email corporativo</label>
+                <input id="f-email" type="email" required placeholder="sofia@empresa.com" class="w-full rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Rol principal</label>
+                <select id="f-role" onchange="syncSummary()" class="w-full rounded-xl border border-slate-700 bg-surface px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option>Product Management (IA & Data)</option>
+                  <option>Partner Management & GTM</option>
+                  <option>Project Management Ágil</option>
+                  <option>Enfoque Integral</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Modelo</label>
+                <select id="f-model" onchange="syncSummary()" class="w-full rounded-xl border border-slate-700 bg-surface px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option>Auditoría Sprint</option>
+                  <option selected>Fractional Executive</option>
+                  <option>Acompañamiento por Hito</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Etapa / Presupuesto</label>
+                <select id="f-stage" onchange="syncSummary()" class="w-full rounded-xl border border-slate-700 bg-surface px-3 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none">
+                  <option>Startup / MVP</option>
+                  <option selected>Scale-up / Enterprise</option>
+                  <option>Alianza / Joint GTM</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1.5">Contexto y objetivo</label>
+              <textarea id="f-msg" rows="4" required placeholder="Cuéntame sobre tu producto, equipo, partner o fecha objetivo..." class="w-full rounded-xl border border-slate-700 bg-surface px-4 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+              <button type="submit" class="rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 px-6 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-cyan-500/20 hover:brightness-110 transition">
+                Generar y enviar brief
+              </button>
+              <button type="button" onclick="copyBrief()" class="rounded-xl border border-slate-700 bg-panelAlt px-4 py-3 text-xs font-semibold text-slate-200 hover:border-cyan-400 transition">
+                Copiar resumen
+              </button>
+            </div>
+
+            <div id="form-feedback" class="hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/10 p-4 text-sm text-emerald-200"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
+    Ezequiel Baquedano · Product, Partner & Project Advisory · ES / EN
+  </footer>
+
+  <script>
+    // Datos de roles interactivos
+    const ROLES_DATA = {
+      es: {
+        product: {
+          heading: 'Product Management · IA & Data Products',
+          summary: 'Definición de estrategia, roadmaps y business cases para productos digitales data-driven. Experiencia llevando features de ML, recomendación, LLM Engineering y MCP desde discovery hasta producción.',
+          deliverables: ['PRDs & Business Case', 'Roadmap de IA / MCP', 'Tableros de KPIs', 'Discovery con usuarios'],
+          kpis: ['Adopción de features ML/LLM', 'Time-to-market de MVPs', 'Conversión y retención', 'Alineación ROI / Negocio']
+        },
+        partner: {
+          heading: 'Partner Management & Go-To-Market',
+          summary: 'Diseño de oferta conjunta con partners estratégicos, certificación de servicios profesionales y alineación comercial/técnica para acelerar expansión B2B.',
+          deliverables: ['Oferta conjunta (Co-sell)', 'Certificación de servicios', 'Playbooks técnico-comerciales', 'Seguimiento de pipeline'],
+          kpis: ['Ingresos vía canal/partners', 'Tasa de certificación', 'Ciclo de cierre B2B', 'Renovación de alianzas']
+        },
+        project: {
+          heading: 'Project Management Ágil & Entrega',
+          summary: 'Coordinación de células multidisciplinarias de hasta 10 personas (devs, data scientists, UX), documentación funcional, soporte en pruebas unitarias e integrales y control de riesgos.',
+          deliverables: ['Gobierno Scrum / Kanban', 'Documentación funcional', 'Plan de QA e integración', 'Reportes ejecutivos'],
+          kpis: ['Cumplimiento de hitos (OTIF)', 'Reducción de retrabajo QA', 'Velocidad de célula', 'Visibilidad de bloqueos']
+        }
+      },
+      en: {
+        product: {
+          heading: 'Product Management · AI & Data Products',
+          summary: 'Strategy, roadmaps, and business cases for data-driven digital products. Proven delivery of ML, recommendation systems, LLM Engineering, and MCP workflows into production.',
+          deliverables: ['PRDs & Business Case', 'AI / MCP Roadmap', 'KPI Dashboards', 'User Discovery'],
+          kpis: ['ML/LLM feature adoption', 'MVP time-to-market', 'Conversion & retention', 'ROI / business alignment']
+        },
+        partner: {
+          heading: 'Partner Management & Go-To-Market',
+          summary: 'Joint offer design with strategic partners, professional services certification, and commercial/technical alignment to scale B2B expansion.',
+          deliverables: ['Co-sell joint offers', 'Service certification', 'Tech-sales playbooks', 'Pipeline governance'],
+          kpis: ['Partner-sourced revenue', 'Certification velocity', 'B2B sales cycle', 'Alliance retention']
+        },
+        project: {
+          heading: 'Agile Project Management & Delivery',
+          summary: 'Leading cross-functional squads up to 10 people (devs, data scientists, UX), functional specs, unit/integration QA support, and risk management.',
+          deliverables: ['Scrum / Kanban governance', 'Functional specs', 'QA & integration plan', 'Executive status'],
+          kpis: ['Milestone on-time delivery', 'QA rework reduction', 'Squad throughput', 'Blocker resolution time']
+        }
+      }
+    };
+
+    const CASES_DATA = [
+      {
+        id: 1,
+        role: 'product',
+        tag: 'Product / IA',
+        title: 'Lanzamiento de features Data & IA a producción',
+        challenge: 'Modelos y flujos con alto potencial técnico pero sin métricas de negocio ni priorización clara.',
+        intervention: 'Definición de KPIs, business case, documentación funcional y coordinación con Data Science e Ingeniería.',
+        result: 'Roadmap accionable y despliegues alineados a objetivos comerciales.'
+      },
+      {
+        id: 2,
+        role: 'partner',
+        tag: 'Partners',
+        title: 'Oferta conjunta y certificación con partners',
+        challenge: 'Falta de estandarización para vender soluciones integradas junto a aliados estratégicos.',
+        intervention: 'Co-diseño de propuesta técnico-comercial y acompañamiento para certificación de servicios.',
+        result: 'Mayor tracción B2B y credibilidad operativa en cuentas enterprise.'
+      },
+      {
+        id: 3,
+        role: 'project',
+        tag: 'Project / QA',
+        title: 'Escalamiento de células ágiles (hasta 10 personas)',
+        challenge: 'Dependencias entre desarrollo, UX, datos y pruebas integrales frenando releases.',
+        intervention: 'Estandarización de ceremonias, criterios de aceptación y soporte directo en QA.',
+        result: 'Entregas más predecibles y menor fricción entre áreas.'
+      }
+    ];
+
+    const FAQ_DATA = [
+      {
+        q: '¿Puedo contratar solo uno de los tres roles o combinarlos?',
+        a: 'Sí. Muchas empresas empiezan por un rol (por ejemplo, Product/IA o Partner Management) y luego suman coordinación de proyecto para lanzamientos críticos.'
+      },
+      {
+        q: '¿Trabajas con equipos en español e inglés?',
+        a: 'Sí, opero en español (LATAM/Argentina) y en inglés nivel B2 para documentación, demos y reuniones con stakeholders.'
+      },
+      {
+        q: '¿Cómo se manejan los casos y datos confidenciales?',
+        a: 'Siempre bajo NDA y anonimización de métricas sensibles. Los casos de esta web son plantillas editables basadas en mi trayectoria.'
+      }
+    ];
+
+    let currentLang = 'es';
+    let currentRoleTab = 'product';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('btn-es').className = lang === 'es'
+        ? 'rounded-lg px-2.5 py-1 bg-blue-500 text-white transition'
+        : 'rounded-lg px-2.5 py-1 text-slate-400 hover:text-white transition';
+      document.getElementById('btn-en').className = lang === 'en'
+        ? 'rounded-lg px-2.5 py-1 bg-blue-500 text-white transition'
+        : 'rounded-lg px-2.5 py-1 text-slate-400 hover:text-white transition';
+
+      const dict = {
+        es: {
+          nav_roles: 'Roles', nav_cases: 'Casos', nav_models: 'Modelos', nav_stack: 'Stack',
+          nav_career: 'Trayectoria', nav_faq: 'FAQ', nav_cta: 'Diagnóstico',
+          hero_badge: 'Consultoría Ejecutiva · IA, Data, MCP & Alianzas B2B',
+          hero_cta_primary: 'Agendar diagnóstico ejecutivo', hero_cta_secondary: 'Explorar 3 roles',
+          kpi_cells: 'Personas por célula ágil', kpi_partners: 'Oferta conjunta con partners', kpi_english: 'Inglés ejecutivo (ES / EN)',
+          roles_eyebrow: 'Capacidades Ejecutivas', roles_title: 'Tres roles clave, un mismo criterio técnico y comercial',
+          roles_desc: 'Selecciona un pilar para revisar entregables concretos, dinámicas de trabajo y KPIs de éxito.',
+          role_kpis_label: 'KPIs & Impacto Esperado', role_cta: 'Solicitar este rol',
+          cases_eyebrow: 'Impacto Comprobable', cases_title: 'Casos de Éxito & Escenarios Editables',
+          cases_desc: 'Estructura basada en mi experiencia real en una empresa de telecomunicaciones (anonimizada para confidencialidad B2B; lista para personalizar).',
+          models_eyebrow: 'Esquemas Flexibles', models_title: 'Modelos de Contratación',
+          models_desc: 'Adapto el nivel de dedicación a la etapa de tu empresa sin el costo fijo de una contratación full-time inmediata.',
+          select_model: 'Elegir modelo', most_requested: 'Más solicitado',
+          stack_eyebrow: 'Base Técnica Real', stack_title: 'Hablo el idioma de ingeniería, data y seguridad',
+          stack_desc: 'Mi formación en Desarrollo de Aplicaciones Mobile (UnLaM), Front-End y Seguridad Informática me permite auditar alcances, estimaciones y arquitecturas sin depender de traducciones.',
+          career_eyebrow: 'Background', career_title: 'Trayectoria & Formación',
+          edu_heading: 'Formación Académica & Especializaciones',
+          exp1_meta: '2019 – Actualidad · Empresa de telecomunicaciones',
+          exp1_desc: 'Estrategia y roadmap de productos digitales, liderazgo de células ágiles de hasta 10 personas (devs, data scientists, UX), tableros de KPIs y oferta conjunta con partners estratégicos.',
+          exp2_meta: '2017 – 2019 · Empresa de telecomunicaciones',
+          exp2_role: 'Ejecutivo de Cuentas Business',
+          exp2_desc: 'Asesoramiento comercial y técnico a PyMEs en redes y telefonía, cotización de soluciones y retención de cartera.',
+          faq_title: 'Preguntas Frecuentes', contact_eyebrow: 'Siguiente Paso',
+          contact_title: 'Conversemos sobre tu producto o alianza',
+          contact_desc: 'Completa el formulario para armar un brief inicial. Revisa el resumen dinámico a la derecha antes de enviar.',
+          summary_title: 'Resumen Dinámico del Brief'
+        },
+        en: {
+          nav_roles: 'Roles', nav_cases: 'Cases', nav_models: 'Models', nav_stack: 'Stack',
+          nav_career: 'Career', nav_faq: 'FAQ', nav_cta: 'Diagnostic',
+          hero_badge: 'Executive Advisory · AI, Data, MCP & B2B Alliances',
+          hero_cta_primary: 'Book executive diagnostic', hero_cta_secondary: 'Explore 3 roles',
+          kpi_cells: 'People per agile squad', kpi_partners: 'Joint offers with partners', kpi_english: 'Executive English (ES / EN)',
+          roles_eyebrow: 'Executive Capabilities', roles_title: 'Three core roles, one technical & commercial lens',
+          roles_desc: 'Select a pillar to review deliverables, operating rituals, and target KPIs.',
+          role_kpis_label: 'Target KPIs & Impact', role_cta: 'Request this role',
+          cases_eyebrow: 'Proven Impact', cases_title: 'Case Studies & Editable Scenarios',
+          cases_desc: 'Structured from real experience at a telecommunications company (anonymized for B2B confidentiality; ready to customize).',
+          models_eyebrow: 'Flexible Engagement', models_title: 'Engagement Models',
+          models_desc: 'Adapt advisory intensity to your company stage without immediate full-time overhead.',
+          select_model: 'Select model', most_requested: 'Most requested',
+          stack_eyebrow: 'Technical Foundation', stack_title: 'Fluent in engineering, data, and security',
+          stack_desc: 'My background in Mobile Application Development (UNLaM), Front-End, and Information Security lets me audit scope, estimates, and architectures directly.',
+          career_eyebrow: 'Background', career_title: 'Experience & Education',
+          edu_heading: 'Academic Background & Specializations',
+          exp1_meta: '2019 – Present · Telecommunications company',
+          exp1_desc: 'Digital product strategy and roadmaps, leading agile squads of up to 10 people (devs, data scientists, UX), KPI dashboards, and joint offers with strategic partners.',
+          exp2_meta: '2017 – 2019 · Telecommunications company',
+          exp2_role: 'Business Account Executive',
+          exp2_desc: 'Commercial and technical advisory for SMBs in networking and telephony, solution quoting, and account retention.',
+          faq_title: 'Frequently Asked Questions', contact_eyebrow: 'Next Step',
+          contact_title: "Let's talk about your product or alliance",
+          contact_desc: 'Complete the form to build an initial brief. Review the live summary on the right before sending.',
+          summary_title: 'Live Brief Summary'
+        }
+      }[lang];
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      switchRoleTab(currentRoleTab);
+    }
+
+    function setSimPreset(preset) {
+      const config = {
+        product: {
+          title: 'Product & AI Strategy',
+          b1: '95%', b2: '88%', b3: '92%',
+          note: 'Alineación entre Data Science, Ingeniería y Negocio para lanzar modelos de recomendación, LLM Engineering y MCP con KPIs claros.'
+        },
+        partner: {
+          title: 'Partner & GTM Alignment',
+          b1: '84%', b2: '97%', b3: '86%',
+          note: 'Diseño de oferta conjunta, certificación de servicios profesionales y coordinación comercial-técnica con partners.'
+        },
+        project: {
+          title: 'Agile Delivery & QA',
+          b1: '88%', b2: '82%', b3: '98%',
+          note: 'Gobierno de células de hasta 10 personas, documentación funcional y soporte en pruebas unitarias e integrales.'
+        }
+      }[preset];
+
+      document.getElementById('sim-role-title').textContent = config.title;
+      document.getElementById('bar-1').style.width = config.b1;
+      document.getElementById('bar-2').style.width = config.b2;
+      document.getElementById('bar-3').style.width = config.b3;
+      document.getElementById('sim-note').textContent = config.note;
+    }
+
+    function switchRoleTab(role) {
+      currentRoleTab = role;
+      ['product', 'partner', 'project'].forEach((key) => {
+        const btn = document.getElementById('tab-' + key);
+        btn.className = key === role
+          ? 'role-tab rounded-2xl border border-blue-400/50 bg-blue-500/20 px-5 py-3 text-sm font-semibold text-white transition'
+          : 'role-tab rounded-2xl border border-slate-700 bg-panel px-5 py-3 text-sm font-semibold text-slate-300 hover:border-cyan-400/40 transition';
+      });
+
+      const data = ROLES_DATA[currentLang][role];
+      document.getElementById('role-heading').textContent = data.heading;
+      document.getElementById('role-summary').textContent = data.summary;
+
+      const delivContainer = document.getElementById('role-deliverables');
+      delivContainer.innerHTML = data.deliverables.map((item) => `
+        <div class="rounded-2xl border border-slate-800 bg-surface/75 px-4 py-3 text-sm font-medium text-slate-200">
+          • ${item}
+        </div>
+      `).join('');
+
+      const kpiContainer = document.getElementById('role-kpis');
+      kpiContainer.innerHTML = data.kpis.map((kpi) => `
+        <li class="flex items-center gap-2.5">
+          <span class="h-2 w-2 rounded-full bg-cyan-400"></span>
+          <span>${kpi}</span>
+        </li>
+      `).join('');
+    }
+
+    function filterCases(filter) {
+      document.querySelectorAll('.case-filter').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === filter;
+        btn.className = active
+          ? 'case-filter rounded-xl bg-cyan-400 px-3.5 py-2 text-xs font-bold text-slate-950'
+          : 'case-filter rounded-xl border border-slate-700 bg-panel px-3.5 py-2 text-xs font-semibold text-slate-300 hover:border-cyan-400/50';
+      });
+
+      const items = filter === 'all' ? CASES_DATA : CASES_DATA.filter((c) => c.role === filter);
+      document.getElementById('cases-grid').innerHTML = items.map((c) => `
+        <article class="glass-card fade-in rounded-3xl p-6 flex flex-col justify-between">
+          <div class="space-y-3">
+            <span class="inline-block rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 text-xs font-semibold text-cyan-300">${c.tag}</span>
+            <h3 class="text-lg font-bold text-white">${c.title}</h3>
+            <p class="text-xs text-slate-400"><strong class="text-slate-200">Reto:</strong> ${c.challenge}</p>
+            <p class="text-xs text-slate-400"><strong class="text-slate-200">Intervención:</strong> ${c.intervention}</p>
+          </div>
+          <div class="mt-5 rounded-2xl border border-slate-800 bg-surface/80 p-3.5 text-xs text-emerald-300">
+            <strong>Resultado:</strong> ${c.result}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderFAQ() {
+      document.getElementById('faq-list').innerHTML = FAQ_DATA.map((item, idx) => `
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button type="button" onclick="toggleFaq(${idx})" class="flex w-full items-center justify-between px-5 py-4 text-left text-sm font-semibold text-white hover:text-cyan-300 transition">
+            <span>${item.q}</span>
+            <span id="faq-icon-${idx}" class="text-cyan-400 text-lg">+</span>
+          </button>
+          <div id="faq-body-${idx}" class="hidden px-5 pb-4 text-sm text-slate-300 leading-relaxed">
+            ${item.a}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleFaq(idx) {
+      const body = document.getElementById('faq-body-' + idx);
+      const icon = document.getElementById('faq-icon-' + idx);
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden', !isHidden);
+      icon.textContent = isHidden ? '−' : '+';
+    }
+
+    function syncSummary() {
+      document.getElementById('sum-role').textContent = document.getElementById('f-role').value;
+      document.getElementById('sum-model').textContent = document.getElementById('f-model').value;
+      document.getElementById('sum-stage').textContent = document.getElementById('f-stage').value;
+    }
+
+    function selectRoleAndContact(roleValue) {
+      const sel = document.getElementById('f-role');
+      if ([...sel.options].some((o) => o.value === roleValue)) sel.value = roleValue;
+      syncSummary();
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function selectModelAndContact(modelValue) {
+      const sel = document.getElementById('f-model');
+      if ([...sel.options].some((o) => o.value === modelValue)) sel.value = modelValue;
+      syncSummary();
+      document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function buildBriefText() {
+      const name = document.getElementById('f-name').value.trim() || 'Sin especificar';
+      const email = document.getElementById('f-email').value.trim() || 'Sin especificar';
+      const role = document.getElementById('f-role').value;
+      const model = document.getElementById('f-model').value;
+      const stage = document.getElementById('f-stage').value;
+      const msg = document.getElementById('f-msg').value.trim();
+      return `Brief — Ezequiel Baquedano\nNombre: ${name}\nEmail: ${email}\nRol: ${role}\nModelo: ${model}\nEtapa: ${stage}\nObjetivo: ${msg}`;
+    }
+
+    function copyBrief() {
+      const text = buildBriefText();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const fb = document.getElementById('form-feedback');
+        fb.classList.remove('hidden');
+        fb.textContent = 'Resumen copiado al portapapeles. Puedes pegarlo en tu correo o LinkedIn.';
+      } catch (err) {
+        console.error(err);
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fb = document.getElementById('form-feedback');
+      fb.classList.remove('hidden');
+      fb.innerHTML = `<strong>Brief listo:</strong> ${buildBriefText().replace(/\n/g, ' · ')}. Conecta este formulario a Formspree, Tally o tu CRM para recepción automática.`;
+    });
+
+    // Inicialización
+    switchRoleTab('product');
+    filterCases('all');
+    renderFAQ();
+    syncSummary();
+  </script>
+</body>
+</html>
