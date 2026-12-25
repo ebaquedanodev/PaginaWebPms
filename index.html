@@ -918,12 +918,58 @@
       document.body.removeChild(ta);
     }
 
-    document.getElementById('contact-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const fb = document.getElementById('form-feedback');
-      fb.classList.remove('hidden');
-      fb.innerHTML = `<strong>Brief listo:</strong> ${buildBriefText().replace(/\n/g, ' · ')}. Conecta este formulario a Formspree, Tally o tu CRM para recepción automática.`;
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mpqnyjgp'; // Reemplaza TU_ID por tu código real
+
+document.getElementById('contact-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const fb = document.getElementById('form-feedback');
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const briefText = typeof buildBriefText === 'function' ? buildBriefText() : '';
+
+  const formData = new FormData(form);
+  if (briefText) {
+    formData.set('brief_resumen', briefText);
+  }
+
+  const originalText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+  }
+
+  fb.classList.remove('hidden');
+  fb.innerHTML = 'Enviando consulta...';
+
+  try {
+    const response = await fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      body: formData,
+      headers: { Accept: 'application/json' },
     });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.ok) {
+      form.reset();
+      fb.innerHTML = `<strong>Enviado:</strong> Recibí tu consulta con todos los campos y el brief.`;
+    } else {
+      const errorMsg =
+        data?.errors?.map((err) => err.message).join(', ') ||
+        'No se pudo enviar el formulario.';
+      fb.innerHTML = `<strong>Error:</strong> ${errorMsg} Si quieres, copia el brief manualmente.`;
+    }
+  } catch (err) {
+    console.error(err);
+    fb.innerHTML = `<strong>Error de red:</strong> Revisa tu conexión o intenta de nuevo.`;
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+  });
 
     // Inicialización
     switchRoleTab('product');
